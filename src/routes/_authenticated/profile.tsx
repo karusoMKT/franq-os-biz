@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PushOptIn } from "@/components/push-opt-in";
+import { UnitsManager } from "@/components/units-manager";
 
 const ROLE_LABELS: Record<string, string> = {
   owner: "Proprietário",
@@ -36,6 +37,7 @@ function ProfilePage() {
         <div className="text-sm text-muted-foreground">{profile.email}</div>
         <Badge variant="secondary">{ROLE_LABELS[profile.role] ?? profile.role}</Badge>
       </Card>
+      <UnitsManager profile={profile} />
       <PushOptIn userId={profile.user_id} companyId={profile.company_id ?? null} />
       <Button variant="outline" className="w-full" onClick={signOut}>Sair</Button>
     </MobileShell>
