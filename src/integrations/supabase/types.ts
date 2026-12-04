@@ -29,6 +29,7 @@ export type Database = {
           supplier_name: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string | null
@@ -87,6 +88,7 @@ export type Database = {
           table_name: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           company_id?: string | null
@@ -154,6 +156,7 @@ export type Database = {
           score: number
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           audit_date?: string | null
           auditor_id?: string | null
@@ -196,7 +199,7 @@ export type Database = {
       checklist_executions: {
         Row: {
           answers_data: Json | null
-          checked_items: Json
+          checked_items: NonNullable<Json>
           checklist_id: string
           completed_at: string | null
           created_at: string
@@ -208,9 +211,10 @@ export type Database = {
           unit_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answers_data?: Json | null
-          checked_items?: Json
+          checked_items?: NonNullable<Json>
           checklist_id: string
           completed_at?: string | null
           created_at?: string
@@ -224,7 +228,7 @@ export type Database = {
         }
         Update: {
           answers_data?: Json | null
-          checked_items?: Json
+          checked_items?: NonNullable<Json>
           checklist_id?: string
           completed_at?: string | null
           created_at?: string
@@ -269,6 +273,7 @@ export type Database = {
           required: boolean
           response_type: string | null
         }
+        ComputedFields: never
         Insert: {
           checklist_id: string
           created_at?: string
@@ -298,19 +303,20 @@ export type Database = {
       checklist_templates: {
         Row: {
           id: string
-          items: Json
+          items: NonNullable<Json>
           segment: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
-          items: Json
+          items: NonNullable<Json>
           segment: string
           title: string
         }
         Update: {
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           segment?: string
           title?: string
         }
@@ -327,6 +333,7 @@ export type Database = {
           items: Json | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           company_id: string
@@ -360,7 +367,7 @@ export type Database = {
       companies: {
         Row: {
           created_at: string
-          efi_charges: Json
+          efi_charges: NonNullable<Json>
           id: string
           name: string
           plan: string
@@ -368,9 +375,10 @@ export type Database = {
           subscription_status: string
           trial_ends_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          efi_charges?: Json
+          efi_charges?: NonNullable<Json>
           id?: string
           name: string
           plan?: string
@@ -380,7 +388,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          efi_charges?: Json
+          efi_charges?: NonNullable<Json>
           id?: string
           name?: string
           plan?: string
@@ -402,6 +410,7 @@ export type Database = {
           id: string
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category_id?: string | null
@@ -463,6 +472,7 @@ export type Database = {
           name: string
           type: Database["public"]["Enums"]["financial_type"]
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -497,6 +507,7 @@ export type Database = {
           revenue_goal: number
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string
@@ -550,6 +561,7 @@ export type Database = {
           title: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -615,6 +627,7 @@ export type Database = {
           title: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -680,6 +693,7 @@ export type Database = {
           status: Database["public"]["Enums"]["unit_status"]
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_calculated_at?: string
@@ -718,6 +732,7 @@ export type Database = {
           segment: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           id?: string
@@ -744,6 +759,7 @@ export type Database = {
           id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           company_id: string
@@ -791,6 +807,7 @@ export type Database = {
           unit_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           asaas_customer_id?: string | null
           asaas_subscription_id?: string | null
@@ -854,6 +871,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth: string
           company_id?: string | null
@@ -894,6 +912,7 @@ export type Database = {
           id: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -941,6 +960,7 @@ export type Database = {
           id: string
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category_id?: string | null
@@ -1009,6 +1029,7 @@ export type Database = {
           title: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           assigned_to?: string | null
           company_id: string
@@ -1089,6 +1110,7 @@ export type Database = {
           type: string
           unit_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -1143,6 +1165,7 @@ export type Database = {
           ticket_average_target: number | null
           unit_id: string
         }
+        ComputedFields: never
         Insert: {
           company_id: string
           created_at?: string | null
@@ -1206,6 +1229,7 @@ export type Database = {
           state: string | null
           status: Database["public"]["Enums"]["unit_status"]
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -1265,6 +1289,7 @@ export type Database = {
           total_revenue: number | null
           unit_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "units_company_id_fkey"
@@ -1281,13 +1306,16 @@ export type Database = {
         Args: { p_txid: string }
         Returns: undefined
       }
-      current_company_id: { Args: never; Returns: string }
+      current_company_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_role: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
       }
-      current_unit_id: { Args: never; Returns: string }
-      generate_invite_code: { Args: never; Returns: string }
+      current_unit_id: { Args: Record<PropertyKey, never>; Returns: string }
+      generate_invite_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_pdv_notification_recipients: {
         Args: { _unit_id: string }
         Returns: {
