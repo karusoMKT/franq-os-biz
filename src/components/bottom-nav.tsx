@@ -54,7 +54,7 @@ export function BottomNav({ role }: { role: AppRole }) {
           );
         })}
       </ul>
-      <div className="h-[env(safe-area-inset-bottom)]" />
+      <div className="pb-safe" />
     </nav>
   );
 }

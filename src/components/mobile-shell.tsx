@@ -7,6 +7,7 @@ import { UnitSwitcher } from "./unit-switcher";
 import { NotificationsBell } from "./notifications-bell";
 import { TrialBanner } from "./trial-banner";
 import type { Profile } from "@/hooks/use-profile";
+import { useResumeSync } from "@/hooks/use-resume-sync";
 
 export function MobileShell({
   profile,
@@ -21,10 +22,11 @@ export function MobileShell({
   unreadCount?: number;
   children: ReactNode;
 }) {
+  useResumeSync();
   const canSeeBellPopover = profile.role === "owner" || profile.role === "manager";
   return (
-    <div className="min-h-screen bg-[oklch(0.98_0.01_240)] pb-24">
-      <header className="bg-white border-b sticky top-0 z-30">
+    <div className="min-h-screen bg-[oklch(0.98_0.01_240)] pb-[calc(6rem+env(safe-area-inset-bottom))]">
+      <header className="bg-white border-b sticky top-0 z-30 pt-safe">
         <TrialBanner />
         <div className="mx-auto max-w-md grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">

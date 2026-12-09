@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, Loader2, Save, Building2, Calendar, DollarSign, Tag, FileText } from "lucide-react";
@@ -56,9 +56,36 @@ const EMPTY_FORM: FormState = {
   already_paid: false,
 };
 
+const DRAFT_KEY = "franqos:manual-payable-draft";
+
+function loadDraft(): FormState | null {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    return raw ? { ...EMPTY_FORM, ...JSON.parse(raw) } : null;
+  } catch {
+    return null;
+  }
+}
+
 export function ManualPayableButton({ profile }: { profile: Profile }) {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
+
+  useEffect(() => {
+    if (!open) return;
+    const draft = loadDraft();
+    if (draft) setForm(draft);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    try {
+      if (JSON.stringify(form) === JSON.stringify(EMPTY_FORM)) localStorage.removeItem(DRAFT_KEY);
+      else localStorage.setItem(DRAFT_KEY, JSON.stringify(form));
+    } catch {
+      /* storage indisponível */
+    }
+  }, [form, open]);
   const qc = useQueryClient();
   const unitsQuery = usePayableUnits(profile.company_id);
 
@@ -91,6 +118,7 @@ export function ManualPayableButton({ profile }: { profile: Profile }) {
       toast.success("Conta cadastrada com sucesso!");
       qc.invalidateQueries({ queryKey: ["accounts_payable"] });
       qc.invalidateQueries({ queryKey: ["available-months"] });
+      try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       setOpen(false);
       reset();
     },

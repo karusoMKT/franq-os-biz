@@ -13,6 +13,7 @@ import { FranqosLogo } from "@/components/franqos-logo";
 import { supabase } from "@/integrations/supabase/client";
 import { fullSignOut } from "@/lib/auth-utils";
 import { useSubscription, PLAN_PRICE_LABEL } from "@/hooks/use-subscription";
+import { useResumeSync } from "@/hooks/use-resume-sync";
 
 interface PixData {
   encodedImage: string;
@@ -150,6 +151,16 @@ function CheckoutPage() {
     };
   }, []);
 
+  useResumeSync();
+
+  useEffect(() => {
+    if (pixData && isActive) {
+      toast.success("Pagamento confirmado! Acesso liberado.");
+      setPixData(null);
+      navigate({ to: "/dashboard" });
+    }
+  }, [pixData, isActive, navigate]);
+
   const copyPix = async () => {
     if (!pixData) return;
     try {
@@ -226,7 +237,7 @@ function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen bg-background flex items-center justify-center px-4 py-10 pt-[calc(2.5rem+env(safe-area-inset-top))] pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center gap-2">
           <FranqosLogo className="h-12 w-12 rounded-xl" />
