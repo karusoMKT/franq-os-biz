@@ -228,6 +228,23 @@ function DailyChecklistsPage() {
   const unitId = profile?.role === "owner" ? selectedUnitId : (profile?.unit_id ?? null);
   const canManage = profile?.role === "owner" || profile?.role === "manager";
 
+  // Mantém o checklist aberto mesmo se o celular recarregar a página ao voltar ao app
+  const activeStorageKey = unitId ? `franqos:active-checklist:${unitId}:${today()}` : null;
+  const restoredActiveRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!activeStorageKey || typeof window === "undefined") return;
+    if (restoredActiveRef.current !== activeStorageKey) {
+      restoredActiveRef.current = activeStorageKey;
+      const stored = window.localStorage.getItem(activeStorageKey);
+      if (stored && !activeId) {
+        setActiveId(stored);
+        return;
+      }
+    }
+    if (activeId) window.localStorage.setItem(activeStorageKey, activeId);
+    else window.localStorage.removeItem(activeStorageKey);
+  }, [activeStorageKey, activeId]);
+
   const checklistsKey = ["daily-checklists", companyId] as const;
   const unitKey = ["unit-config", unitId] as const;
 
@@ -1113,8 +1130,29 @@ function FreezerTemperaturesRow({
     [n],
   );
 
-  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
-  const dirtyRef = useRef<Set<string>>(new Set());
+  // Rascunho local: sobrevive a recarregamentos quando o funcionário sai do app
+  const draftStorageKey = `franqos:freezer-draft:${unit?.id ?? "none"}:${item.id}:${new Date().toISOString().slice(0, 10)}`;
+  const readStoredDrafts = (): Record<string, Draft> => {
+    if (typeof window === "undefined") return {};
+    try {
+      const raw = window.localStorage.getItem(draftStorageKey);
+      return raw ? (JSON.parse(raw) as Record<string, Draft>) : {};
+    } catch {
+      return {};
+    }
+  };
+  const [drafts, setDrafts] = useState<Record<string, Draft>>(readStoredDrafts);
+  const dirtyRef = useRef<Set<string>>(new Set(Object.keys(drafts)));
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const pending: Record<string, Draft> = {};
+    dirtyRef.current.forEach((s) => {
+      const d = drafts[s];
+      if (d) pending[s] = d;
+    });
+    if (Object.keys(pending).length > 0) window.localStorage.setItem(draftStorageKey, JSON.stringify(pending));
+    else window.localStorage.removeItem(draftStorageKey);
+  }, [drafts, draftStorageKey]);
   const savedSig = JSON.stringify(saved ?? {});
   const schedulesSig = schedules.join("|");
 
@@ -1191,6 +1229,7 @@ function FreezerTemperaturesRow({
       },
     };
     dirtyRef.current.delete(slot);
+    setDrafts((prev) => ({ ...prev }));
     onAnswer(
       {
         temps: nextSchedules[slot].temps,
