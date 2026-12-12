@@ -29,9 +29,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useUnitContext } from "@/hooks/use-unit-context";
+import { TemperatureReportDialog } from "@/components/temperature-report-dialog";
 
 export const Route = createFileRoute("/_authenticated/daily-checklists")({
-  head: () => ({ meta: [{ title: "Rotina Diária - FranqOS" }] }),
+  head: () => ({
+    meta: [
+      { title: "Rotina Diária - FranqOS" },
+      { name: "description", content: "Rotinas diárias, controle de freezers e relatórios de temperatura da sua franquia." },
+      { property: "og:title", content: "Rotina Diária - FranqOS" },
+      { property: "og:description", content: "Rotinas diárias, controle de freezers e relatórios de temperatura da sua franquia." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: DailyChecklistsPage,
   errorComponent: ({ error }: ErrorComponentProps) => (
     <div className="p-6 text-sm text-red-600" role="alert">
@@ -566,6 +576,7 @@ function DailyChecklistsPage() {
   if (!unitId) {
     return (
       <MobileShell profile={profile} title="Rotina Diária" subtitle="Checklists de hoje">
+        {profile.role === "owner" && <TemperatureReportDialog profile={profile} />}
         <Card className="p-6 flex flex-col items-center gap-3 text-center">
           <AlertTriangle className="text-amber-500" />
           <div className="text-sm">
@@ -659,6 +670,7 @@ function DailyChecklistsPage() {
 
   return (
     <MobileShell profile={profile} title="Rotina Diária" subtitle={subtitle}>
+      {profile.role === "owner" && <TemperatureReportDialog profile={profile} />}
       <Tabs defaultValue="new" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="new">Nova Rotina</TabsTrigger>

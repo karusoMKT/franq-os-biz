@@ -1,3 +1,8 @@
+# Temperature audit report
+- [x] Add an owner-only temperature report with unit, period and daily measurement filters.
+- [x] Generate a formal PDF with all daily equipment readings, missing entries, alerts, signature and page numbers.
+- [x] Support reliable browser downloads on desktop and mobile and verify the generated PDF.
+
 # Accounts payable update
 - [x] Require a unit in manual and AI payable entry; list all units within the company.
 - [x] Add payment and confirmed deletion actions to payable rows.
